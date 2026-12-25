@@ -6,9 +6,20 @@ A bright, bouncy, kawaii pastel 2D cloud-hopping platformer made to tell someone
 
 ![Jump to My Heart Title Screen](assets/preview-title.png)
 
-## Gameplay Preview
+## Desktop & Mobile Preview
 
-![Jump to My Heart Gameplay](assets/preview-gameplay.png)
+<table>
+  <tr>
+    <td align="center" width="68%">
+      <img src="assets/preview-gameplay.png" alt="Jump to My Heart Desktop Gameplay" width="100%" /><br />
+      <sub><b>Desktop View</b></sub>
+    </td>
+    <td align="center" width="32%">
+      <img src="assets/preview-mobile.png" alt="Jump to My Heart Mobile Gameplay" width="240" /><br />
+      <sub><b>Mobile View (Multi-Touch Controls)</b></sub>
+    </td>
+  </tr>
+</table>
 
 ## Features
 - **3 Handcrafted Pastel Worlds**: Cotton Candy Meadow, Peachy Blossom Skies, and Starlight Cloud Castle.

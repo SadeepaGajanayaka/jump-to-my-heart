@@ -383,11 +383,11 @@
   }
 
   function initBgProps() {
-    bgClouds = Array.from({ length: 14 }, (_, i) => ({
-      x: i * 260 + (i % 3) * 45,
-      y: 65 + (i % 4) * 62,
-      s: 0.7 + (i % 3) * 0.35,
-      speed: 8 + (i % 4) * 4,
+    bgClouds = Array.from({ length: 12 }, (_, i) => ({
+      u: (i + 0.35 * (i % 3)) / 12,
+      y: 78 + (i % 4) * 58 + (i % 2) * 14,
+      s: 0.68 + (i % 3) * 0.28,
+      speed: 0.005 + (i % 4) * 0.002,
     }));
     bgStars = Array.from({ length: 70 }, (_, i) => ({
       x: (i * 197) % 1000 / 1000,
@@ -711,8 +711,7 @@
 
     // Ambient clouds & petals always gently drift
     for (const c of bgClouds) {
-      c.x += c.speed * dt;
-      if (c.x > 3800) c.x = -260;
+      c.u = (c.u + c.speed * dt) % 1;
     }
     for (const p of ambientPetals) {
       p.x += p.vx * dt;
@@ -1319,16 +1318,17 @@
       ctx.restore();
     }
 
-    // Parallax fluffy background clouds (fast cached sprite blit + culled!)
+    // Parallax fluffy background clouds (evenly distributed on mobile & desktop!)
     ctx.save();
     ctx.globalAlpha = 0.72;
-    const cloudSpan = w + 300;
-    const cloudCount = isTouchDevice ? 8 : bgClouds.length;
+    const cloudSpan = w + 260;
+    const cloudCount = isTouchDevice ? 6 : bgClouds.length;
     for (let i = 0; i < cloudCount; i++) {
       const c = bgClouds[i];
-      const cx = (((c.x - camera.x * 0.22) % cloudSpan) + cloudSpan) % cloudSpan - 150;
+      const norm = ((c.u - (camera.x * 0.00018)) % 1 + 1) % 1;
+      const cx = norm * cloudSpan - 160;
       if (cx > w + 20 || cx + 180 * c.s < -20) continue;
-      ctx.drawImage(spriteCache.bgCloud, cx, c.y - 20, 150 * c.s, 70 * c.s);
+      ctx.drawImage(spriteCache.bgCloud, cx, c.y - 20, 145 * c.s, 68 * c.s);
     }
     ctx.restore();
 

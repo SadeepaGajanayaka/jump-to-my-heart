@@ -125,11 +125,12 @@ body {
   top: 0;
   left: 0;
   right: 0;
+  max-width: 100vw;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
-  padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 10px max(14px, env(safe-area-inset-left));
+  gap: 8px;
+  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
   pointer-events: none;
   z-index: 10;
 }
@@ -139,6 +140,8 @@ body {
   flex-direction: column;
   gap: 7px;
   align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .hud-stats {
@@ -151,7 +154,8 @@ body {
 .hud-right {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .hud-pill {
@@ -172,6 +176,10 @@ body {
 .world-pill {
   font-size: 0.86rem;
   color: #7d3670;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .heart-ico {
@@ -313,11 +321,12 @@ body {
   position: fixed;
   left: 0;
   right: 0;
+  max-width: 100vw;
   bottom: max(18px, env(safe-area-inset-bottom));
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left));
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
   pointer-events: none;
   z-index: 12;
   -webkit-touch-callout: none;
@@ -875,15 +884,41 @@ dialog.customize-dialog {
   }
   .hud-pill {
     padding: 5px 10px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
   .world-pill {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
   }
   .icon-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 0.95rem;
+    width: 34px;
+    height: 34px;
+  }
+  .k-ico-btn {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hud-right {
+    gap: 5px;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .touch-dpad {
+    gap: 10px;
+    padding: 5px;
+  }
+  .touch-btn {
+    width: 58px;
+    height: 58px;
+  }
+  .touch-jump {
+    width: 76px;
+    height: 76px;
+    font-size: 0.82rem;
   }
 }
 
